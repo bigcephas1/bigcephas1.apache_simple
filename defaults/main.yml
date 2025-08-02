@@ -1,0 +1,29 @@
+---
+# Default Apache package names by OS family
+apache_package_name: "{{ 'httpd' if ansible_os_family == 'RedHat' else 'apache2' }}"
+
+# Default Apache service names by OS family
+apache_service_name: "{{ 'httpd' if ansible_os_family == 'RedHat' else 'apache2' }}"
+
+meta/main.yml (Critical for Galaxy)
+yaml
+
+---
+galaxy_info:
+  author: "Peter Uchenna Ukpabi"
+  description: "Simple Apache web server installation"
+  license: "MIT"
+  min_ansible_version: "2.9"
+  platforms:
+    - name: Ubuntu
+      versions:
+        - bionic
+        - focal
+    - name: CentOS
+      versions:
+        - 7
+        - 8
+  galaxy_tags:
+    - web
+    - apache
+    - http
